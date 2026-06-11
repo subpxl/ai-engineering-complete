@@ -1,0 +1,88 @@
+### KO Backend API - REST Client Tests
+### Install "REST Client" extension in VS Code to run these
+
+@baseUrl = http://localhost:8000
+
+# -----------------------------------------
+# ORDERS
+# -----------------------------------------
+
+### Create an order
+POST {{baseUrl}}/orders/
+Content-Type: application/json
+
+{
+    "product_name": "Wireless Keyboard",
+    "quantity": 3
+}
+
+###
+
+### Create another order
+POST {{baseUrl}}/orders/
+Content-Type: application/json
+
+{
+    "product_name": "USB-C Hub",
+    "quantity": 1
+}
+
+###
+
+### Get all orders
+GET {{baseUrl}}/orders/
+
+###
+
+### Get order by ID
+GET {{baseUrl}}/orders/1
+
+###
+
+### Get non-existent order (expect 404)
+GET {{baseUrl}}/orders/9999
+
+###
+
+### Create order with invalid quantity (expect 400)
+POST {{baseUrl}}/orders/
+Content-Type: application/json
+
+{
+    "product_name": "Mouse",
+    "quantity": -1
+}
+
+###
+
+### Create order with zero quantity (expect 400)
+POST {{baseUrl}}/orders/
+Content-Type: application/json
+
+{
+    "product_name": "Monitor",
+    "quantity": 0
+}
+
+# -----------------------------------------
+# USERS
+# -----------------------------------------
+
+###
+
+### Get user by ID
+GET {{baseUrl}}/users/1
+
+###
+
+# -----------------------------------------
+# DOCS
+# -----------------------------------------
+
+###
+
+### FastAPI Swagger UI (open in browser)
+# http://localhost:8000/docs
+
+### FastAPI ReDoc (open in browser)
+# http://localhost:8000/redoc

@@ -1,0 +1,65 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ko_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ko_user
+      POSTGRES_PASSWORD: ko_password
+      POSTGRES_DB: ko_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ko_user -d ko_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ko_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "9050:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "wget", "-O", "-", "http://localhost:80/misc/ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s  # give pgAdmin time to initialize
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: ko_rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  celery_worker:
+    build: .
+    container_name: ko_celery_worker
+    restart: unless-stopped
+    command: celery -A core.celery_app.celery worker --loglevel=info
+    environment:
+      - CELERY_BROKER_URL=amqp://guest:guest@rabbitmq:5672//
+      - DATABASE_URL=postgresql://ko_user:ko_password@db:5432/ko_db
+    depends_on:
+      - rabbitmq
+      - db
+
+volumes:
+  postgres_data:

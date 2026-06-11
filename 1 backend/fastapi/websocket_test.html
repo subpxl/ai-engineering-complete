@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FastAPI WebSocket Test</title>
+        <style>
+            body { font-family: sans-serif; margin: 40px; }
+            #messages { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; background: #f9f9f9; }
+            input[type="text"] { padding: 5px; width: 300px; }
+            button { padding: 5px 15px; cursor: pointer; }
+        </style>
+    </head>
+    <body>
+        <h1>WebSocket Chat Test</h1>
+        <form action="" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off" placeholder="Type a message..."/>
+            <button>Send</button>
+        </form>
+        <br>
+        <div id="messages"></div>
+
+        <script>
+            // Connect to our FastAPI websocket endpoint
+            var ws = new WebSocket("ws://localhost:8000/examples/ws");
+
+            ws.onmessage = function(event) {
+                var messages = document.getElementById('messages');
+                var message = document.createElement('div');
+                message.style.color = "blue";
+                message.style.margin = "5px 0";
+                var content = document.createTextNode("👈 " + event.data);
+                message.appendChild(content);
+                messages.appendChild(message);
+                messages.scrollTop = messages.scrollHeight; // Auto-scroll
+            };
+
+            function sendMessage(event) {
+                var input = document.getElementById("messageText");
+                ws.send(input.value);
+
+                // Show what we sent on the screen
+                var messages = document.getElementById('messages');
+                var message = document.createElement('div');
+                message.style.color = "green";
+                message.style.margin = "5px 0";
+                message.appendChild(document.createTextNode("👉 You sent: " + input.value));
+                messages.appendChild(message);
+                messages.scrollTop = messages.scrollHeight;
+
+                input.value = ''; // clear input
+                event.preventDefault();
+            }
+        </script>
+    </body>
+</html>

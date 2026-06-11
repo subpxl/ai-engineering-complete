@@ -1,0 +1,147 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ── LLMs & ML ────────────────────────────────────────────────────────────────
+# Model weights & checkpoints
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.ggml
+checkpoints/
+runs/
+outputs/
+saved_models/
+
+# HuggingFace cache
+.cache/huggingface/
+~/.cache/huggingface/
+
+# MLflow / experiment tracking
+mlruns/
+mlflow.db
+
+# Weights & Biases
+wandb/
+.wandb/
+
+# ── RAG / Vector DBs ─────────────────────────────────────────────────────────
+chroma_db/
+faiss_index/
+*.faiss
+*.index
+pinecone_cache/
+weaviate_data/
+qdrant_storage/
+
+# ── Fine-tuning ──────────────────────────────────────────────────────────────
+lora_weights/
+adapters/
+merged_model/
+trainer_output/
+training_args.bin
+
+# ── Agents ───────────────────────────────────────────────────────────────────
+.agent_memory/
+agent_logs/
+tool_cache/
+
+# ── Environment & Secrets ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+credentials.json
+service_account.json
+token.json
+
+# ── Cloud ────────────────────────────────────────────────────────────────────
+# AWS
+.aws/
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# GCP
+gcloud/
+application_default_credentials.json
+
+# Azure
+.azure/
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── MLOps ────────────────────────────────────────────────────────────────────
+.dvc/
+/tmp
+dvc.lock
+
+# Airflow
+airflow.cfg
+airflow.db
+logs/
+unittests.cfg
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data/raw/
+data/processed/
+*.csv
+*.parquet
+*.jsonl
+!data/samples/*.csv
+!data/samples/*.jsonl
+
+# ── Evaluation ───────────────────────────────────────────────────────────────
+eval_results/
+benchmarks/output/
+*.eval.json
+
+# ── Editors & OS ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

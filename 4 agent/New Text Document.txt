@@ -1,0 +1,65 @@
+07_agents/
+│
+├── FOUNDATIONS (4 files)
+│   ├── 01_llm_vs_workflow_vs_agent.py
+│   ├── 02_tool_calling_and_function_calling.py   ← merged 04+05
+│   ├── 03_structured_outputs.py
+│   └── 04_prompt_chaining.py
+│
+├── CORE AGENT PATTERNS (5 files)
+│   ├── 05_react_agent.py
+│   ├── 06_agent_loop_and_memory.py               ← merged 07+08+09
+│   ├── 07_long_term_memory.py
+│   ├── 08_planning_and_execution.py              ← merged 17+18
+│   └── 09_reflection_and_self_correction.py      ← merged 19+20+21
+│
+├── REASONING STRATEGIES (2 files)
+│   ├── 10_tree_of_thoughts.py
+│   └── 11_llm_as_judge.py
+│
+├── TOOL USE & ROUTING (3 files)
+│   ├── 12_router_and_tool_selection.py           ← merged 24+25
+│   ├── 13_multi_tool_agent.py
+│   └── 14_supervisor_and_workers.py              ← merged 27+28
+│
+├── SPECIALIST AGENTS (6 files)
+│   ├── 15_web_search_agent.py
+│   ├── 16_rag_agent.py
+│   ├── 17_code_execution_agent.py
+│   ├── 18_sql_and_data_analysis_agent.py         ← merged 14+15
+│   ├── 19_document_processing_agent.py
+│   └── 20_browser_agent.py
+│
+├── MULTI-AGENT SYSTEMS (5 files)
+│   ├── 21_multi_agent_basics.py
+│   ├── 22_parallel_agents.py
+│   ├── 23_hierarchical_multi_agent.py
+│   ├── 24_debate_agents.py
+    25_autonomous_multi_agent.py
+│   └── 25_human_in_the_loop.py
+│
+├── FRAMEWORKS (6 files)
+│   ├── 26_langgraph_core.py                      ← merged 36+37+38
+│   ├── 27_langgraph_multi_agent.py
+│   ├── 28_crewai_core.py                         ← merged 41+42
+│   ├── 29_crewai_project.py
+│   ├── 30_mcp_basics_and_tools.py                ← merged 47+48+50
+│   └── 31_mcp_server_and_agent.py                ← merged 49+51
+│
+├── REAL-WORLD PROJECTS (4 files)
+│   ├── 32_agentic_rag_and_deep_research.py       ← merged 52+53
+│   ├── 33_customer_support_agent.py
+│   ├── 34_financial_analysis_agent.py
+│   └── 35_coding_agent.py
+│
+├── SAFETY & EVALUATION (4 files)
+│   ├── 36_guardrails_and_security.py             ← merged 58+59
+│   ├── 37_evaluation_and_benchmarks.py           ← merged 60+61
+│   ├── 38_observability_and_tracing.py           ← merged 62+63
+│   └── 39_cost_optimization.py
+│
+└── PRODUCTION & CAPSTONE (4 files)
+    ├── 40_production_architecture.py             ← merged 64+65
+    ├── 41_deployment_and_monitoring.py           ← merged 66+67
+    ├── 42_capstone_single_agent.py
+    └── 43_capstone_multi_agent.py
